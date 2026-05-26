@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 13 Activity 1 - Bootstrap Validation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bs-primary: #1e3c72;
+            --bs-primary-rgb: 30, 60, 114;
+            --bs-success: #10b981;
+            --theme-gradient: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+
+        body {
+            background-color: #f4f6f9;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 0;
+        }
+
+        .custom-activity-card {
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            background-color: #ffffff;
+            width: 100%;
+        }
+
+        .card-header-gradient {
+            background: var(--theme-gradient);
+            color: #ffffff;
+            padding: 2rem;
+            text-align: center;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--bs-primary);
+            border-color: var(--bs-primary);
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .btn-primary:hover {
+            background-color: #152c52;
+            border-color: #152c52;
+        }
+
+        @media (max-width: 400px) {
+            .card-header-gradient {
+                padding: 1.5rem 1rem;
+            }
+            .p-5 {
+                padding: 1.75rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container d-flex justify-content-center">
+        <div class="col-12 col-md-10 col-lg-7">
+            
+            <div class="card custom-activity-card">
+                <div class="card-header-gradient">
+                    <h2 class="fw-bold mb-1 fs-3">Account Registration</h2>
+                    <p class="mb-0 opacity-75 small">Week 13 Activity 1: Native HTML5 Form Interactivity</p>
+                </div>
+
+                <div class="card-body p-5">
+                    <div class="alert alert-success d-none align-items-center mb-4 shadow-sm" id="successStatusAlert" role="alert">
+                        <div>
+                            <strong class="me-1">🎉 Verification Complete!</strong> Your account application has passed validation parameters successfully.
+                        </div>
+                    </div>
+
+                    <form id="activityRegistrationForm" novalidate class="row g-3">
+                        
+                        <div class="col-12 col-sm-6">
+                            <label for="firstNameInput" class="form-label fw-semibold small text-secondary">First Name</label>
+                            <input type="text" class="form-control" id="firstNameInput" placeholder="Juan" required>
+                            <div class="invalid-feedback">First name parameter is required.</div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <label for="lastNameInput" class="form-label fw-semibold small text-secondary">Last Name</label>
+                            <input type="text" class="form-control" id="lastNameInput" placeholder="Dela Cruz" required>
+                            <div class="invalid-feedback">Last name parameter is required.</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="emailInput" class="form-label fw-semibold small text-secondary">Email Address</label>
+                            <input type="email" class="form-control" id="emailInput" placeholder="juan.delacruz@email.com" required>
+                            <div class="invalid-feedback">Please enter a valid email address string.</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="passwordInput" class="form-label fw-semibold small text-secondary">Password</label>
+                            <input type="password" class="form-control" id="passwordInput" minlength="8" placeholder="••••••••" required>
+                            <div class="small text-muted mt-1">Must contain at least 8 character tokens.</div>
+                            <div class="invalid-feedback">Password security token must be at least 8 characters long.</div>
+                        </div>
+
+                        <div class="col-12 my-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="termsAgreementCheck" required>
+                                <label class="form-check-label small text-muted" for="termsAgreementCheck">
+                                    I completely verify and accept the system privacy rules and processing terms.
+                                </label>
+                                <div class="invalid-feedback">You must agree to the conditions before submitting data profiles.</div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary w-100 py-2 fs-6 shadow-sm">Complete Registration</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
